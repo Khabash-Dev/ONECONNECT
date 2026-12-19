@@ -1,0 +1,8 @@
+
+these are the things you go do:
+
+Keep signup optional. Create an anonymous user/session for each visitor and remember it with a secure cookie. This lets the server recognize someone without a login, though clearing browser data or changing devices may lose their identity.
+Save profiles. Add an endpoint to create profiles and one to fetch profiles to discover. Validate age (18+), text, and image uploads on the server.
+Handle connections on the server. Save each Connect request. Return pending until the other person connects back; only then create a mutual match. A suggested endpoint is POST /api/connections.
+Gate matches and messages. Provide GET /api/matches and message endpoints, but return or accept messages only for verified mutual matches. The server must enforce this—not just hide the Messages screen in JavaScript.
+Replace the demo behavior. script.js currently uses sample profiles, keeps messages in memory, and includes a sample incoming connection for testing. The profile form creates only a local preview; nothing is saved or publicly posted yet. index.html already explains that it’s a preview.
