@@ -24,7 +24,7 @@ body {
 .top {
     background-color: #13091f;
     width: 100%;
-    padding: 10px;
+    padding: 10px clamp(12px, 4vw, 32px);
 }
 
 .background-glow {
@@ -60,12 +60,17 @@ body {
 }
 
 .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
     border-bottom: 1px solid rgba(255, 255, 255, .07);
     background: rgba(19, 9, 31, .75);
     backdrop-filter: blur(20px);
-    width: 80%;
-    margin: auto;
-    padding: 0px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 8px 0;
 }
 
 .brand {
@@ -79,7 +84,10 @@ body {
 
 .brand img {
     display: block;
-    width: 250px;
+    width: clamp(180px, 18vw, 250px);
+    height: 58px;
+    object-fit: contain;
+    object-position: left center;
 }
 
 .brand span {
@@ -89,18 +97,8 @@ body {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 28px;
-}
-
-.navbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.nav-links {
     flex-wrap: wrap;
+    gap: 28px;
 }
 
 .nav-link {
@@ -134,19 +132,6 @@ body {
 .nav-count[hidden],
 [hidden] {
     display: none !important;
-}
-
-.nav-links a {
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: color .25s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: #fff;
 }
 
 .post-btn,
@@ -220,10 +205,9 @@ body {
 
 .discovery-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 220px;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    gap: 35px;
-    max-width: 850px;
+    max-width: 600px;
     margin: auto;
 }
 
@@ -376,66 +360,6 @@ body {
     margin-top: 17px;
     color: #8f7da2;
     text-align: center;
-    font-size: 11px;
-}
-
-.trash-section {
-    align-self: center;
-    text-align: center;
-}
-
-.trash-bin {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 145px;
-    height: 175px;
-    margin: auto;
-}
-
-.trash-lid {
-    position: absolute;
-    top: 20px;
-    width: 115px;
-    height: 18px;
-    border-radius: 8px 8px 3px 3px;
-    background: linear-gradient(90deg, var(--pink), var(--orange));
-    transform-origin: right bottom;
-}
-
-.trash-body {
-    position: absolute;
-    top: 42px;
-    display: flex;
-    justify-content: space-evenly;
-    width: 95px;
-    height: 115px;
-    padding: 18px 23px;
-    overflow: hidden;
-    border-radius: 8px 8px 22px 22px;
-    background: linear-gradient(140deg, var(--pink), #9a23ff);
-    box-shadow: 0 15px 35px rgba(255, 39, 139, .25);
-}
-
-.trash-body span {
-    width: 7px;
-    height: 70px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, .25);
-}
-
-.trash-text {
-    margin-top: 15px;
-    color: #e9d5f5;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.trash-subtext {
-    margin-top: 5px;
-    color: #a994b8;
     font-size: 11px;
 }
 
@@ -945,21 +869,27 @@ textarea.form-control {
 
 @media (max-width: 768px) {
     .navbar {
-        padding: 16px 20px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px 0 12px;
     }
-    .nav-links {
-        gap: 17px;
-    }
-    .nav-links a {
-        font-size: 12px;
-    }
-    .brand {
-        font-size: 23px;
-    }
+
     .brand img {
-        width: 180px;
+        width: clamp(170px, 28vw, 210px);
         height: 52px;
     }
+
+    .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        gap: clamp(8px, 2.4vw, 16px);
+    }
+
+    .nav-link {
+        font-size: 12px;
+    }
+
     .post-btn {
         padding: 9px 15px;
         font-size: 12px;
@@ -976,30 +906,6 @@ textarea.form-control {
     }
     .profile-image {
         height: 430px;
-    }
-    .trash-section {
-        margin-top: 10px;
-    }
-    .trash-bin {
-        height: 125px;
-        transform: scale(.7);
-    }
-    .trash-text,
-    .trash-subtext {
-        margin-top: 0;
-    }
-    .navbar {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-    }
-    .nav-links {
-        width: 100%;
-        justify-content: space-between;
-        gap: 12px;
-    }
-    .nav-link {
-        font-size: 12px;
     }
     .messages-layout {
         grid-template-columns: 1fr;
@@ -1020,31 +926,47 @@ textarea.form-control {
 }
 
 @media (max-width: 480px) {
-    .nav-links {
-        gap: 13px;
+    .top {
+        padding: 8px 12px;
     }
-    .nav-links a {
-        font-size: 11px;
-    }
-    .nav-links .optional-link {
-        display: none;
-    }
+
     .navbar {
-        padding: 14px 16px;
+        gap: 7px;
+        padding: 6px 0 10px;
     }
+
     .brand img {
-        width: 170px;
+        width: clamp(140px, 52vw, 180px);
         height: 48px;
     }
+
     .nav-links {
-        gap: 8px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
     }
+
     .nav-link {
-        font-size: 11px;
+        min-width: 0;
+        padding: 8px 2px;
+        font-size: clamp(10px, 3.2vw, 12px);
+        text-align: center;
     }
+
     .post-btn {
-        padding: 9px 12px;
+        min-width: 0;
+        padding: 8px 5px;
+        font-size: 11px;
+        white-space: nowrap;
     }
+
+    .nav-count {
+        min-width: 16px;
+        height: 16px;
+        margin-left: 2px;
+        font-size: 9px;
+    }
+
     .conversation-panel {
         min-height: 300px;
         padding: 14px;

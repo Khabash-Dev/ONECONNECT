@@ -82,14 +82,12 @@ function renderProfile() {
         );
         profileActions.hidden = true;
         document.getElementById("gestureHint").hidden = true;
-        document.getElementById("trashArea").hidden = true;
         return;
     }
 
     profileCard.classList.remove("profile-card-empty");
     profileActions.hidden = false;
     document.getElementById("gestureHint").hidden = false;
-    document.getElementById("trashArea").hidden = false;
 
     const imageContainer = makeElement("div", "profile-image");
     const image = document.createElement("img");
