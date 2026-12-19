@@ -21,6 +21,12 @@ body {
     font-family: 'DM Sans', sans-serif;
 }
 
+.top {
+    background-color: #13091f;
+    width: 100%;
+    padding: 10px;
+}
+
 .background-glow {
     position: fixed;
     z-index: -1;
@@ -54,10 +60,12 @@ body {
 }
 
 .navbar {
-    padding: 20px 5%;
     border-bottom: 1px solid rgba(255, 255, 255, .07);
     background: rgba(19, 9, 31, .75);
     backdrop-filter: blur(20px);
+    width: 80%;
+    margin: auto;
+    padding: 0px;
 }
 
 .brand {
@@ -72,7 +80,6 @@ body {
 .brand img {
     display: block;
     width: 250px;
-    object-position: left center;
 }
 
 .brand span {
